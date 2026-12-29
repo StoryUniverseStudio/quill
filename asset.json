@@ -1,0 +1,26 @@
+{
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "schema": 1,
+  "name": "quill",
+  "title": "Quill",
+  "description": "An adjustable quill pen for Blender: a goose feather cut to a nib, with every barb of the feather modelled.",
+  "version": "1.0.0",
+  "type": "model",
+  "license": "CC0-1.0",
+  "repository": "https://github.com/StoryUniverseStudio/quill",
+  "tags": [
+    "1800s",
+    "desk",
+    "feather",
+    "goose",
+    "ink",
+    "nib",
+    "pen",
+    "quill",
+    "writing"
+  ],
+  "thumbnail": "images/thumbnail.jpg",
+  "blender": {
+    "tested": "5.3"
+  }
+}
