@@ -1,26 +1,133 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.7.1/asset.schema.json",
   "schema": 1,
   "name": "quill",
   "title": "Quill",
   "description": "An adjustable quill pen for Blender: a goose feather cut to a nib, with every barb of the feather modelled.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "model",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/quill",
-  "tags": [
-    "1800s",
-    "desk",
-    "feather",
-    "goose",
-    "ink",
-    "nib",
-    "pen",
-    "quill",
-    "writing"
-  ],
+  "tags": ["1800s", "desk", "feather", "goose", "ink", "nib", "pen", "quill", "writing"],
   "thumbnail": "images/thumbnail.jpg",
-  "blender": {
-    "tested": "5.3"
+  "blender": {"tested": "5.3"},
+  "presets": [
+    {"id": "trimmed-quill-235", "name": "Trimmed quill 235", "offer": {"kind": "node_group", "name": "Quill"}, "settings": {"Seed": 1}},
+    {
+      "id": "stripped-quill-215",
+      "name": "Stripped quill 215",
+      "offer": {"kind": "node_group", "name": "Quill"},
+      "settings": {"Seed": 2, "Length": 0.215, "Feather width": 0.0001, "Bare": 0.97, "Curve": 0.35}
+    },
+    {
+      "id": "full-feather-300",
+      "name": "Full feather 300",
+      "offer": {"kind": "node_group", "name": "Quill"},
+      "settings": {"Seed": 3, "Length": 0.3, "Bare": 0.28, "Feather width": 0.044, "Splits": 0.7, "Ink": 0.3}
+    }
+  ],
+  "interface": {
+    "offers": [
+      {
+        "name": "Quill",
+        "kind": "node_group",
+        "file": "Quill.blend",
+        "settings": [
+          {
+            "name": "Detail",
+            "type": "choice",
+            "default": "Hero",
+            "choices": ["Hero", "Standard", "Background"],
+            "description": "Hero for close-ups, Standard for a few metres away, Background for filling a scene"
+          },
+          {"name": "Length", "type": "number", "unit": "m", "default": 0.235, "min": 0.08, "max": 0.5},
+          {
+            "name": "Barrel",
+            "type": "number",
+            "unit": "m",
+            "default": 0.0056,
+            "min": 0.002,
+            "max": 0.015,
+            "description": "Width of the bare end"
+          },
+          {
+            "name": "Curve",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.5,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "How much the feather bends"
+          },
+          {
+            "name": "Nib length",
+            "type": "number",
+            "unit": "m",
+            "default": 0.021,
+            "min": 0.005,
+            "max": 0.06,
+            "description": "The whole of the cut"
+          },
+          {
+            "name": "Nib width",
+            "type": "number",
+            "unit": "m",
+            "default": 0.0009,
+            "min": 0.0002,
+            "max": 0.005,
+            "description": "Of the writing tip"
+          },
+          {
+            "name": "Ink",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.6,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "How far up it is stained"
+          },
+          {
+            "name": "Bare",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.5,
+            "min": 0.1,
+            "max": 1.0,
+            "description": "How much of the shaft is stripped, so that it can be held"
+          },
+          {
+            "name": "Feather width",
+            "type": "number",
+            "unit": "m",
+            "default": 0.021,
+            "min": 0.0,
+            "max": 0.06,
+            "description": "From the shaft to the edge, on the wide side"
+          },
+          {
+            "name": "Splits",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.5,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Gaps where the feather has come apart"
+          },
+          {"name": "Seed", "type": "integer", "default": 1, "min": 0, "max": 100000, "description": "A different feather for each number"},
+          {
+            "name": "Handling",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.4,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Scratches, and dirt from fingers"
+          }
+        ],
+        "slots": ["Shaft", "Feather"],
+        "attributes": ["UVMap", "cavity", "grime", "soot", "tone"]
+      },
+      {"name": "Quill", "kind": "object", "file": "Quill.blend"}
+    ]
   }
 }
